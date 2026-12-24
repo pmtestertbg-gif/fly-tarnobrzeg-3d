@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><title>Symulator lotu TBG RST TSA</title>
-<meta name="claude:search" content="Przeglądarkowy symulator lotu nad Tarnobrzegiem w 3D: dwupłatowcem, odrzutowcem F-16, dronem FPV albo kobietą na miotle, której nadaje się imię. Mapa obejmuje też Stalową Wolę i drogę między miastami. Miasto odtworzono ze zdjęć lotniczych Geoportalu i mapy OpenStreetMap: domy, bloki, Wisła, Jezioro Tarnobrzeskie. Lot swobodny, wyścig, zrzuty poczty, bitwy powietrzne, dzień i noc.">
+<meta name="claude:search" content="Przeglądarkowy symulator lotu nad Tarnobrzegiem w 3D: dwupłatowcem, odrzutowcem F-16, dronem FPV albo kobietą na miotle, której nadaje się imię. Mapa obejmuje też Stalową Wolę, Sandomierz, Strochcice i drogi między miastami. Miasto odtworzono ze zdjęć lotniczych Geoportalu i mapy OpenStreetMap: domy, bloki, Wisła, Jezioro Tarnobrzeskie. Lot swobodny, wyścig, zrzuty poczty, bitwy powietrzne, dzień i noc.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@800&family=Saira:wght@500;600;800&display=swap">
 <style>
@@ -41,7 +41,7 @@ fieldset button{background:#1d3945;padding:0 13px;font-size:15px}fieldset button
 @media(max-width:700px){#menu header{min-height:44vh}.tryby{grid-template-columns:1fr}.tryby button{padding:12px 16px}.tryby strong{font-size:28px}.tryby span{font-size:14px}.opc,.stopka{padding-inline:16px}}
 </style>
 <main id="menu" hidden>
-<header><h1>Symulator lotu <br>TBG RST TSA</h1><p>Prawdziwy Tarnobrzeg i Stalowa Wola w 3D: zdjęcia lotnicze, rzeźba terenu i ponad 22 tysiące budynków stojących tam, gdzie w rzeczywistości.</p></header>
+<header><h1>Symulator lotu <br>TBG RST TSA</h1><p>Prawdziwy Tarnobrzeg, Stalowa Wola i Sandomierz w 3D: zdjęcia lotnicze, rzeźba terenu i ponad 40 tysięcy budynków stojących tam, gdzie w rzeczywistości.</p></header>
 <div class="dol">
 <div class="poj" data-o="pojazd" role="group" aria-label="Czym lecisz"><button value="samolot">Dwupłat</button><button value="f16">F-16</button><button value="dron">Dron FPV</button><button value="miotla">Kobieta na miotle</button><button value="pieszy" hidden>Rycerz</button><button value="koza" hidden>Na kozie</button></div>
 <div class="opc post"><fieldset data-o="postac"><legend>Postać</legend><button value="rycerz">Rycerz</button><button value="gladiator">Gladiator</button></fieldset></div>
@@ -49,14 +49,15 @@ fieldset button{background:#1d3945;padding:0 13px;font-size:15px}fieldset button
 <fieldset data-o="wlosy"><legend>Włosy</legend><button value="rude">Rude</button><button value="blond">Blond</button><button value="braz">Brązowe</button><button value="czarne">Czarne</button></fieldset>
 <fieldset data-o="kapelusz"><legend>Kapelusz</legend><button value="tak">Tak</button><button value="bez">Bez</button></fieldset></div>
 <div class="tryby">
-<button data-tryb="lot"><strong id="t1">Lot swobodny</strong><span>Zwiedzaj, jak chcesz, i znajdź <b id="ile">22</b> miejsca.</span><em id="r1"></em></button>
-<button data-tryb="trasa"><strong id="t4">Trasa do Stalowej Woli</strong><span>Prawdziwą drogą 871 przez Grębów i puszczę.</span><em id="r4"></em></button>
+<button data-tryb="lot"><strong id="t1">Lot swobodny</strong><span>Zwiedzaj, jak chcesz, i znajdź <b id="ile">31</b> miejsc.</span><em id="r1"></em></button>
+<button data-tryb="trasa"><strong id="t4">Trasa do Stalowej Woli</strong><span id="t5">Prawdziwą drogą 871 przez Grębów i puszczę.</span><em id="r4"></em></button>
 <button data-tryb="wyscig"><strong>Wyścig</strong><span>Dzików, Rynek, Serbinów, slalom nad Wisłą i jeziorem.</span><em id="r2"></em></button>
 <button data-tryb="poczta"><strong>Poczta lotnicza</strong><span>Zrzucaj paczki na spadochronie jak najbliżej celu.</span><em id="r3"></em></button>
 <button data-tryb="bitwa"><strong>Bitwa powietrzna</strong><span>Walka dwupłatów: patrol, pojedynek z asem, balony.</span><em id="r5"></em></button>
 </div>
 <div class="opc">
-<fieldset data-o="miasto"><legend>Miasto</legend><button value="tarnobrzeg">Tarnobrzeg</button><button value="stalowa">Stalowa Wola</button></fieldset>
+<fieldset data-o="miasto"><legend>Miasto</legend><button value="tarnobrzeg">Tarnobrzeg</button><button value="stalowa">Stalowa Wola</button><button value="sandomierz">Sandomierz</button></fieldset>
+<fieldset data-o="dokad" id="fdo"><legend>Trasa do</legend><button value="stalowa">Stalowej Woli</button><button value="sandomierz">Sandomierza</button></fieldset>
 <fieldset data-o="pora"><legend>Pora</legend><button value="dzien">Dzień</button><button value="zachod">Zachód</button><button value="noc">Noc</button></fieldset>
 <fieldset data-o="start"><legend>Start</legend><button value="lotnisko">Z pasa</button><button value="powietrze">W powietrzu</button></fieldset>
 <fieldset data-o="ster"><legend>Sterowanie</legend><button value="latwe">Łatwe</button><button value="real">Realistyczne</button></fieldset>

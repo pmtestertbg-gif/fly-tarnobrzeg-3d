@@ -71,7 +71,7 @@ export function bitwa(K){
  function spadochron(p,v){const o=new THREE.Group(),c=new THREE.Mesh(new THREE.SphereGeometry(2.3,14,6,0,TAU,0,1.3),new THREE.MeshLambertMaterial({color:'#f6f1e4',side:THREE.DoubleSide})),l=new THREE.Mesh(new THREE.CylinderGeometry(.16,.2,1,7),new THREE.MeshLambertMaterial({color:'#4a3626'}));c.position.y=2.6;l.position.y=-.6;o.add(c,l);o.position.copy(p);scene.add(o);B.spad.push({o,v:v.clone().multiplyScalar(.5),t:0})}
  function stracony(a,sam){if(a.dead)return;a.dead=true;a.us=Math.random()<.5?-1:1;wybuch(a.pos,.55);spadochron(a.pos,a.vel);if(a.t===0){msg('Skrzydłowy strącony! Pilot skacze ze spadochronem',true);return}
   if(sam)return;
-  if(a.kto===gracz){const p=Math.round((a.as?400:100)*L().pkt);B.pkt+=p;B.zest++;store.set('zestrzelenia',store.get('zestrzelenia',0)+1);B.amo=Math.min(600,B.amo+90);msg(`${a.nz} strącony! +${p} pkt`);beep(660,.09);setTimeout(()=>beep(990,.14),90)}else msg(`Skrzydłowy strącił przeciwnika`)}
+  if(a.kto===gracz){const p=Math.round((a.as?400:100)*L().pkt);B.pkt+=p;B.zest++;store.set('zestrzelenia',store.get('zestrzelenia',0)+1);B.amo=Math.min(600,B.amo+90);msg(`Strącony: ${a.nz}! +${p} pkt`);beep(660,.09);setTimeout(()=>beep(990,.14),90)}else msg(`Skrzydłowy strącił przeciwnika`)}
  // ---- pociski
  function strzal(p,dir,t,kto){if(B.bul.length>=NP)B.bul.shift();B.bul.push({p:p.clone().addScaledVector(dir,4),v:dir.clone().multiplyScalar(VB),t,kto,l:1.45})}
  const blisko=(p,v,dt,c)=>{a1.copy(v).multiplyScalar(dt);const k=clamp(a2.copy(c).sub(p).dot(a1)/a1.lengthSq(),0,1);return a3.copy(p).addScaledVector(a1,k).distanceTo(c)};
@@ -81,7 +81,7 @@ export function bitwa(K){
    if(b.l>0&&b.t===1&&!S.crash&&B.niet<=0&&blisko(b.p,b.v,dt,S.pos)<2.9){b.l=0;rana(L().dmg*R(.8,1.2))}
    b.p.addScaledVector(b.v,dt);if(b.l>0&&b.p.y<hs(b.p.x,b.p.z)){b.l=0;if(b.kto===gracz&&Math.random()<.5)emit(b.p,a4.set(0,4,0),'#b9ab8c',.7,.8,2)}}
   B.bul=B.bul.filter(b=>b.l>0)}
- function rana(d){B.hp-=d;B.bol=.35;szum(.8,900,.09,'bandpass');if(B.hp<=0){B.hp=0;K.crash('Zestrzelono cię!')}else if(B.hp<30&&!B.ost){B.ost=true;msg('Ciężkie uszkodzenia! Wyląduj na pasie, żeby naprawić samolot',true)}}
+ function rana(d){B.hp-=d;B.bol=.35;szum(.8,900,.09,'bandpass');if(B.hp<=0){B.hp=0;K.crash('Zestrzelono cię!')}else if(B.hp<30&&!B.ost){B.ost=true;msg('Ciężkie uszkodzenia! Naprawisz go na pasie w Tarnobrzegu',true)}}
  // ---- balony i działa
  const czM=[new THREE.MeshLambertMaterial({color:'#8d9474'}),new THREE.MeshLambertMaterial({color:'#5a4630'}),new THREE.LineBasicMaterial({color:'#333'})];
  function balon(x,z){const o=new THREE.Group(),b=new THREE.Mesh(new THREE.SphereGeometry(5.6,20,14),czM[0]);b.scale.set(1,1,1.9);b.castShadow=true;o.add(b);for(const r of[0,TAU/3,-TAU/3]){const f=new THREE.Mesh(new THREE.SphereGeometry(2.2,10,8),czM[0]);f.scale.set(.5,1.3,1.5);f.position.set(Math.sin(r)*4.2,-Math.cos(r)*3.6*-1*(r?1:-1)*(r?.5:1),9);o.add(f)}const k=new THREE.Mesh(new THREE.BoxGeometry(1.3,1.1,1.3),czM[1]);k.position.y=-11;o.add(k);
@@ -90,11 +90,11 @@ export function bitwa(K){
  function balony(dt){for(const q of B.bal){if(q.dead){if(q.usun)continue;q.f+=dt;q.o.position.y-=(4+q.f*9)*dt;q.o.scale.multiplyScalar(1-dt*.22);if((q.dy=(q.dy||0)-dt)<0){q.dy=.05;emit(q.pos,los(4),Math.random()<.45?'#ff8a30':'#2b2725',3.4,2.4,3);ogien(q.pos,15,.3)}if(q.pos.y<hs(q.pos.x,q.pos.z)+4){wybuch(q.pos,.8);scene.remove(q.o);q.usun=true}continue}
    q.o.rotation.z=Math.sin(S.t*.7+q.pos.x)*.05;const d=q.pos.distanceTo(S.pos);if(d<750&&!S.crash&&(q.dz-=dt)<0){q.dz=R(1.1,2.2)*(opt.poziom==='rekrut'?1.8:opt.poziom==='as'?.8:1.1);const e=opt.poziom==='as'?26:36;a1.copy(S.pos).addScaledVector(S.vel,R(-.1,.5)).add(a2.set(R(-e,e),R(-e*.6,e*.6),R(-e,e)));for(let i=0;i<7;i++)emit(a1,los(5),'#2a2726',2,2.8,1.6);ogien(a1,9,.22);szum(.75*Math.max(.3,gl(a1)),300,.5);const u=a1.distanceTo(S.pos);if(u<19&&B.niet<=0)rana((19-u)*.8)}}}
  // ---- przebieg
- function fala(sk){const g=Math.random()*TAU,baz=gracz.dead?new V3(B.cx,S.pos.y,B.cz):S.pos;sk.forEach((k,i)=>{const kat=S.t<2?Math.atan2(-fw.x,-fw.z)+R(-.4,.4):g,x=clamp(baz.x-Math.sin(kat)*950+i*55,B.cx-3000,B.cx+3000),z=clamp(baz.z-Math.cos(kat)*950+i*35,-3200,3200),y=Math.max(baz.y+R(20,70),hs(x,z)+170);samolot(k,x,y,z,Math.atan2(-(baz.x-x),-(baz.z-z)))})}
- B.start=()=>{const sw=opt.miasto==='stalowa',M=MISJE[B.rodz];B.on=true;B.cx=sw?27450:-100;B.cz=sw?-300:-300;Object.assign(B,{hp:100,amo:600,heat:0,zac:0,zyc:M.zyc,pkt:0,zest:0,str:0,traf:0,fala:0,prz:0,niet:4,cel:null,balN:0,ost:false,bol:0,tr:0,wyg:null,kon:0,asN:ASY[Math.random()*ASY.length|0]});bron.visible=true;S.sp={x:B.cx,z:B.cz+1500,a:0,h:230};K.spawn(true);S.thr=.85;S.t=0;
+ function fala(sk){const g=Math.random()*TAU,baz=gracz.dead?new V3(B.cx,S.pos.y,B.cz):S.pos;sk.forEach((k,i)=>{const kat=S.t<2?Math.atan2(-fw.x,-fw.z)+R(-.4,.4):g,x=clamp(baz.x-Math.sin(kat)*950+i*55,B.cx-3000,B.cx+3000),z=clamp(baz.z-Math.cos(kat)*950+i*35,B.cz-2900,B.cz+3200),y=Math.max(baz.y+R(20,70),hs(x,z)+170);samolot(k,x,y,z,Math.atan2(-(baz.x-x),-(baz.z-z)))})}
+ B.start=()=>{const sw=opt.miasto!=='tarnobrzeg',M=MISJE[B.rodz];B.on=true;[B.cx,B.cz]=sw?K.miasto().sr:[-100,-300];Object.assign(B,{hp:100,amo:600,heat:0,zac:0,zyc:M.zyc,pkt:0,zest:0,str:0,traf:0,fala:0,prz:0,niet:4,cel:null,balN:0,ost:false,bol:0,tr:0,wyg:null,kon:0,asN:ASY[Math.random()*ASY.length|0]});bron.visible=true;S.sp={x:B.cx,z:B.cz+1500,a:0,h:230};K.spawn(true);S.thr=.85;S.t=0;
   const os=S.pos;if(B.rodz!=='pojedynek')samolot('my',os.x+28,os.y+6,os.z+22,0);
   if(B.rodz==='pojedynek'){fala(['as']);msg(`Naprzeciw leci ${B.asN}. ${K.touch?'Trzymaj Ogień':'Strzelasz spacją'}`)}
-  else if(B.rodz==='balony'){for(const [x,z] of sw?[[27700,-40],[26900,-1000],[28400,750],[26500,650],[28300,-1350]]:[[150,-1262],[-1450,900],[1150,450],[-1250,-800],[500,-2300]])balon(x,z);fala(['a']);msg(`Strąć pięć balonów. ${K.touch?'Trzymaj Ogień':'Strzelasz spacją'}`)}
+  else if(B.rodz==='balony'){for(const [x,z] of sw?[[250,400],[-550,-550],[950,1200],[-950,1100],[850,-900]].map(([x,z])=>[B.cx+x,B.cz+z]):[[150,-1262],[-1450,900],[1150,450],[-1250,-800],[500,-2300]])balon(x,z);fala(['a']);msg(`Strąć pięć balonów. ${K.touch?'Trzymaj Ogień':'Strzelasz spacją'}`)}
   else msg(`Patrol. ${K.touch?'Trzymaj Ogień, żeby strzelać':'Strzelasz spacją, V: patrz na wroga'}`)};
  B.sprzataj=()=>{B.on=false;bron.visible=false;for(const a of B.ag)scene.remove(a.o);for(const b of B.bal)scene.remove(b.o);for(const s of B.spad)scene.remove(s.o);for(const k of kule)k.visible=false;B.ag=[];B.bal=[];B.bul=[];B.spad=[];smug.count=0;B.cel=null;hud()};
  // po kraksie: true, gdy bitwa przegrana
@@ -137,5 +137,5 @@ export function bitwa(K){
  B.info=()=>{const w=B.ag.filter(a=>a.t===1&&!a.dead).length;return`<b>${B.pkt} pkt</b> `+(B.rodz==='patrol'?`fala ${Math.max(1,B.fala)}/${FALE.length}`:B.rodz==='balony'?`balony ${B.balN}/5`:B.asN)+` <span class="g">Wrogowie: ${w}</span>`};
  B.klucz=(m=B.rodz)=>`bitwa.${m}.${opt.poziom}`;
  B.wynik=()=>{const cel=B.str?Math.round(B.traf/B.str*100):0,pr=B.wyg?Math.round(cel*4*L().pkt+(B.zyc-1)*150):0,s=B.pkt+pr,k=B.klucz(),r=store.get(k,0),n=store.get('zestrzelenia',0),d=nastepny(n);if(s>r)store.set(k,s);
-  return[B.wyg?(B.rodz==='pojedynek'?`${B.asN} pokonany!`:'Zwycięstwo!'):'Koniec bitwy',`${s} pkt. Zestrzelenia: ${B.zest}${B.rodz==='balony'?`, balony: ${B.balN} z 5`:''}, celność ${cel}%. ${s>r&&s?'Nowy rekord!':'Rekord: '+r+' pkt.'} Stopień: ${stopien(n)}${d?`, do awansu na stopień ${d[1]} brakuje ${d[0]-n}`:''}.`]};
+  return[B.wyg?(B.rodz==='pojedynek'?`Pokonany: ${B.asN}!`:'Zwycięstwo!'):'Koniec bitwy',`${s} pkt. Zestrzelenia: ${B.zest}${B.rodz==='balony'?`, balony: ${B.balN} z 5`:''}, celność ${cel}%. ${s>r&&s?'Nowy rekord!':'Rekord: '+r+' pkt.'} Stopień: ${stopien(n)}${d?`, do awansu na stopień ${d[1]} brakuje ${d[0]-n}`:''}.`]};
  return B}

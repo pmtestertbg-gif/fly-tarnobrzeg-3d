@@ -1,6 +1,6 @@
 # Symulator lotu TBG RST TSA
 
-Przeglądarkowy symulator lotu w 3D nad prawdziwym Tarnobrzegiem i Stalową Wolą. Miasta odtworzono ze zdjęć lotniczych, rzeźby terenu i mapy: ponad 22 tysiące budynków, Wisła, San, Jezioro Tarnobrzeskie i 30 km drogi 871 między miastami.
+Przeglądarkowy symulator lotu w 3D nad prawdziwym Tarnobrzegiem, Stalową Wolą i Sandomierzem. Miasta odtworzono ze zdjęć lotniczych, rzeźby terenu i mapy: ponad 40 tysięcy budynków, Wisła, San, Jezioro Tarnobrzeskie, sady w Strochcicach i drogi między miastami.
 
 **PM MIKER STUDIO**
 
@@ -15,8 +15,9 @@ W menu jest też pole na hasło, które odkrywa ukryte postacie.
 
 ## Tryby
 
-- **Lot swobodny**: 22 miejsca do odkrycia
+- **Lot swobodny**: 31 miejsc do odkrycia
 - **Trasa do Stalowej Woli**: 30 km wzdłuż drogi 871, w obie strony
+- **Trasa do Sandomierza**: 16 km drogą 723 i mostem na Wiśle, w obie strony
 - **Wyścig**: 20 bram nad Tarnobrzegiem
 - **Poczta lotnicza**: zrzuty paczek na spadochronie
 - **Bitwa powietrzna**: walka dwupłatów w trzech misjach (patrol, pojedynek z asem, balony), trzy poziomy przeciwników i stopnie pilota
