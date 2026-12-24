@@ -19,6 +19,7 @@ W menu jest też pole na hasło, które odkrywa ukryte postacie.
 - **Trasa do Stalowej Woli**: 30 km wzdłuż drogi 871, w obie strony
 - **Wyścig**: 20 bram nad Tarnobrzegiem
 - **Poczta lotnicza**: zrzuty paczek na spadochronie
+- **Bitwa powietrzna**: walka dwupłatów w trzech misjach (patrol, pojedynek z asem, balony), trzy poziomy przeciwników i stopnie pilota
 
 Do wyboru jest dzień, zachód słońca i noc. Rekordy zapisują się w przeglądarce.
 
@@ -29,7 +30,8 @@ Do wyboru jest dzień, zachód słońca i noc. Rekordy zapisują się w przeglą
 | Strzałki lub WASD | lot, skręt |
 | Shift / F | więcej / mniej gazu |
 | Q, E | ster kierunku |
-| Spacja | zrzut paczki, dym lub skok |
+| Spacja | zrzut paczki, dym lub skok, w bitwie ogień |
+| V | w bitwie: patrz na wroga |
 | C | zmiana kamery |
 | P | pauza i pełna lista klawiszy |
 
@@ -49,6 +51,7 @@ Potem otwórz w przeglądarce `http://localhost:8000`. Do wczytania biblioteki t
 
 - `index.html`: menu i wygląd
 - `gra.js`: świat, fizyka i tryby gry
+- `bitwa.js`: bitwy powietrzne
 - `pojazdy.js`: modele pojazdów i postaci
 - `data/`: zdjęcia, teren, budynki, drogi, drzewa
 
