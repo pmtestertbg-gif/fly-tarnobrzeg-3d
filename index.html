@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><title>Dwupłat nad Tarnobrzegiem</title>
+<meta name="claude:search" content="Przeglądarkowy symulator lotu nad Tarnobrzegiem w 3D: dwupłatowcem, odrzutowcem F-16, dronem FPV albo kobietą na miotle, której nadaje się imię. Mapa obejmuje też Stalową Wolę i drogę między miastami. Miasto odtworzono ze zdjęć lotniczych Geoportalu i mapy OpenStreetMap: domy, bloki, Wisła, Jezioro Tarnobrzeskie. Lot swobodny, wyścig, zrzuty poczty, dzień i noc.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@800&family=Saira:wght@500;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#0d2029;--red:#d5131c;--pap:#fff}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#8cc3e8;color:#fff;font:500 16px/1.45 Saira,system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:600 16px/1.2 Saira,system-ui,sans-serif;color:inherit;border:0;cursor:pointer;min-height:44px;border-radius:3px}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h1,h2{font:800 52px/.92 "Saira Extra Condensed","Arial Narrow",sans-serif;margin:0}
+#lad{position:fixed;inset:0;z-index:9;background:#2a78c4;display:grid;place-content:center;gap:14px;padding:24px;justify-items:start}
+#lad i{display:block;width:min(420px,80vw);height:8px;background:#1b5a98}#lad b{display:block;height:100%;width:0;background:#fff}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body class="menu">
+<canvas id="c" aria-label="Widok 3D z lotu nad Tarnobrzegiem"></canvas>
+<div id="lad" role="status"><h1>Dwupłat nad Tarnobrzegiem</h1><i><b id="bar"></b></i><span id="ltxt">Wczytuję mapę miasta…</span></div>
+
+<style>
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;overflow:auto;touch-action:pan-y;padding:max(26px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+#menu h1{font-size:clamp(48px,min(8.4vw,14vh),112px);line-height:.84;max-width:6.5em;text-shadow:0 3px 24px #0d202966}
+#menu header p{margin:12px 0 26px;max-width:34em;font-weight:600;text-shadow:0 1px 10px #0d2029cc}
+.dol{margin:0 calc(-1*max(16px,env(safe-area-inset-right))) 0 calc(-1*max(16px,env(safe-area-inset-left)));background:var(--ink)}
+.tryby{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tryby button{text-align:left;padding:18px 20px 20px;border-radius:0;background:var(--red);display:flex;flex-direction:column;gap:4px;transition:background .15s}
+.tryby [data-tryb=trasa]{background:#f5b70a;color:var(--ink)}.tryby [data-tryb=wyscig]{background:#fff;color:var(--ink)}.tryby [data-tryb=poczta]{background:#1f6fb8;color:#fff}
+.tryby button:hover{filter:brightness(1.1)}.tryby button:focus-visible{outline-offset:-6px;outline-color:var(--ink)}
+.tryby strong{font:800 34px/1 "Saira Extra Condensed","Arial Narrow",sans-serif}.tryby span{font-weight:500;line-height:1.35}.tryby em{font-style:normal;font-weight:800;margin-top:4px}
+.poj{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:2px;padding:2px 0}.poj button{border-radius:0;background:#1d3945;font:800 24px/1 "Saira Extra Condensed","Arial Narrow",sans-serif;min-height:52px;padding:0 8px}.poj button:hover{background:#2a4d5c}.poj button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.opc.wygl{display:none;background:#152e39;padding-bottom:14px;align-items:center}.opc.post{display:none;background:#152e39;padding-bottom:14px}[data-pojazd=miotla] .opc.wygl,.dwaj[data-pojazd=pieszy] .opc.post{display:flex}.tryby button:disabled{background:#24404c!important;color:#7f9aa6!important;cursor:default;filter:none}
+#kod{display:flex;align-items:center;gap:4px;flex-wrap:wrap}#kod label{color:#a9c3ce;font-size:15px;margin-right:4px}#kod button{background:#1d3945;padding:0 14px;font-size:15px}.wygl label{color:#a9c3ce;font-size:15px;margin-right:-16px}
+#imie,#haslo{font:600 16px/1 Saira,system-ui,sans-serif;min-height:44px;width:190px;padding:0 12px;border:0;border-radius:3px;background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text}#imie:focus-visible,#haslo:focus-visible{outline:3px solid #ffd76a}
+.opc{display:flex;flex-wrap:wrap;gap:10px 26px;padding:14px 20px 8px}
+fieldset{border:0;margin:0;padding:0;display:flex;align-items:center;gap:2px;flex-wrap:wrap}legend{float:left;margin-right:8px;color:#a9c3ce;font-size:15px}
+fieldset button{background:#1d3945;padding:0 13px;font-size:15px}fieldset button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.stopka{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding:4px 20px max(12px,env(safe-area-inset-bottom));font-size:13px;color:#a9c3ce}.stopka b{color:#fff}
+@media(max-width:700px){#menu header{min-height:44vh}.tryby{grid-template-columns:1fr}.tryby button{padding:12px 16px}.tryby strong{font-size:28px}.tryby span{font-size:14px}.opc,.stopka{padding-inline:16px}}
+</style>
+<main id="menu" hidden>
+<header><h1>Dwupłat nad Tarnobrzegiem</h1><p>Prawdziwy Tarnobrzeg i Stalowa Wola w 3D: zdjęcia lotnicze, rzeźba terenu i ponad 22 tysiące budynków stojących tam, gdzie w rzeczywistości.</p></header>
+<div class="dol">
+<div class="poj" data-o="pojazd" role="group" aria-label="Czym lecisz"><button value="samolot">Dwupłat</button><button value="f16">F-16</button><button value="dron">Dron FPV</button><button value="miotla">Kobieta na miotle</button><button value="pieszy" hidden>Rycerz</button><button value="koza" hidden>Na kozie</button></div>
+<div class="opc post"><fieldset data-o="postac"><legend>Postać</legend><button value="rycerz">Rycerz</button><button value="gladiator">Gladiator</button></fieldset></div>
+<div class="opc wygl"><label for="imie">Imię na proporcu</label><input id="imie" maxlength="16" placeholder="Wpisz imię" autocomplete="off" spellcheck="false">
+<fieldset data-o="wlosy"><legend>Włosy</legend><button value="rude">Rude</button><button value="blond">Blond</button><button value="braz">Brązowe</button><button value="czarne">Czarne</button></fieldset>
+<fieldset data-o="kapelusz"><legend>Kapelusz</legend><button value="tak">Tak</button><button value="bez">Bez</button></fieldset></div>
+<div class="tryby">
+<button data-tryb="lot"><strong id="t1">Lot swobodny</strong><span>Zwiedzaj, jak chcesz, i znajdź <b id="ile">22</b> miejsca.</span><em id="r1"></em></button>
+<button data-tryb="trasa"><strong id="t4">Trasa do Stalowej Woli</strong><span>Prawdziwą drogą 871 przez Grębów i puszczę.</span><em id="r4"></em></button>
+<button data-tryb="wyscig"><strong>Wyścig</strong><span>Dzików, Rynek, Serbinów, slalom nad Wisłą i jeziorem.</span><em id="r2"></em></button>
+<button data-tryb="poczta"><strong>Poczta lotnicza</strong><span>Zrzucaj paczki na spadochronie jak najbliżej celu.</span><em id="r3"></em></button>
+</div>
+<div class="opc">
+<fieldset data-o="miasto"><legend>Miasto</legend><button value="tarnobrzeg">Tarnobrzeg</button><button value="stalowa">Stalowa Wola</button></fieldset>
+<fieldset data-o="pora"><legend>Pora</legend><button value="dzien">Dzień</button><button value="zachod">Zachód</button><button value="noc">Noc</button></fieldset>
+<fieldset data-o="start"><legend>Start</legend><button value="lotnisko">Z pasa</button><button value="powietrze">W powietrzu</button></fieldset>
+<fieldset data-o="ster"><legend>Sterowanie</legend><button value="latwe">Łatwe</button><button value="real">Realistyczne</button></fieldset>
+<fieldset data-o="os"><legend>Góra/dół</legend><button value="normal">Jak drążek</button><button value="odwr">Odwrotnie</button></fieldset>
+<fieldset data-o="jakosc"><legend>Grafika</legend><button value="niska">Szybka</button><button value="wysoka">Ładna</button><button value="ultra">Ultra</button><span id="jinfo" hidden style="margin-left:8px;font-size:13px">Zadziała po odświeżeniu strony</span></fieldset>
+<form id="kod"><label for="haslo">Masz hasło?</label><input id="haslo" maxlength="20" placeholder="Wpisz hasło" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:150px"><button>Odblokuj</button></form>
+</div>
+<div class="stopka"><b>PM MIKER STUDIO</b><span>Zdjęcia i wysokości: GUGiK, geoportal.gov.pl. Budynki i drogi: © autorzy OpenStreetMap (ODbL). Pas startowy jest zmyślony.</span></div>
+</div></main>
+
+<style>
+.hud{display:none}.gra .hud{display:block}
+#zegary{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(470px,56vw);aspect-ratio:3.25;pointer-events:none}
+#mapa{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));width:clamp(120px,17vw,196px);aspect-ratio:1;border-radius:50%;background:#e9edee;padding:0;pointer-events:none}
+#gaz{position:fixed;right:max(22px,env(safe-area-inset-right));bottom:max(38px,env(safe-area-inset-bottom));width:34px;height:clamp(110px,22vh,180px);background:#0d2029cc;border:3px solid #e9edee;border-radius:4px;touch-action:none}
+#gaz i{position:absolute;left:0;right:0;bottom:0;background:var(--red)}#gaz span{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-weight:600;font-size:14px;padding-top:5px;text-shadow:0 1px 4px #000}
+#gora{position:fixed;top:max(12px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}.gra #gora{display:flex}
+#info{white-space:nowrap;background:#0d2029d9;padding:8px 14px;border-radius:3px}#info b{font:800 26px/1 "Saira Extra Condensed",sans-serif;margin-right:6px;font-variant-numeric:tabular-nums}
+#gora div+div{display:flex;gap:4px}#gora button{pointer-events:auto;background:#0d2029d9;padding:0 14px;font-size:15px}
+#msg{position:fixed;top:17%;left:50%;transform:translate(-50%,-10px);max-width:min(640px,92vw);background:#fff;color:var(--ink);font-weight:600;font-size:18px;padding:10px 18px;border-radius:3px;opacity:0;transition:.25s;pointer-events:none;text-align:center}#msg.on{opacity:1;transform:translate(-50%,0)}#msg.zle{background:var(--red);color:#fff}
+#stall{position:fixed;top:30%;left:50%;transform:translateX(-50%);background:var(--red);font-weight:800;padding:8px 16px;border-radius:3px}
+#etykiety div{position:fixed;left:0;top:0;display:none;pointer-events:none;white-space:nowrap;background:var(--red);font-weight:600;font-size:14px;line-height:1.2;padding:4px 9px;border-radius:2px}#etykiety div.ok{background:#0d2029cc}#etykiety .cel{font-size:16px}
+#joy,#zrzut{display:none!important}
+.dotyk #joy{display:grid!important;place-items:center;position:fixed;left:max(18px,env(safe-area-inset-left));bottom:max(24px,env(safe-area-inset-bottom));width:138px;height:138px;border-radius:50%;background:#0d202966;border:3px solid #ffffffb0;touch-action:none}#joy i{width:58px;height:58px;border-radius:50%;background:#fff}
+.dotyk #zrzut{display:block!important;position:fixed;right:max(80px,env(safe-area-inset-right));bottom:max(40px,env(safe-area-inset-bottom));background:var(--red);padding:0 18px;min-height:56px}
+.menu #joy,.menu #zrzut{display:none!important}
+.dotyk #mapa{bottom:auto;top:calc(max(12px,env(safe-area-inset-top)) + 58px);width:104px}.dotyk #zegary{width:min(300px,42vw)}
+@media(max-width:700px){#zegary,.dotyk #zegary{bottom:auto;top:calc(max(12px,env(safe-area-inset-top)) + 58px);width:calc(100vw - 150px);left:auto;right:14px;transform:none}#mapa{width:108px;bottom:auto;top:calc(max(12px,env(safe-area-inset-top)) + 58px)}#msg{top:190px;font-size:16px;width:max-content}#gora button{padding:0 10px}#info{padding:7px 10px;font-size:14px}#info b{font-size:22px}.g{display:none}}
+#osd{display:none}.fpv #osd{display:block;position:fixed;inset:0;pointer-events:none;font:700 19px/1.3 ui-monospace,Menlo,Consolas,monospace;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 2px #000}
+#osd>*{position:absolute}#o1{left:50%;top:max(16px,env(safe-area-inset-top));transform:translateX(-50%);white-space:pre}#o2{left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);white-space:nowrap}#o3{right:calc(50% + min(230px,31vw));top:50%;transform:translateY(-50%);white-space:nowrap}#o4{left:calc(50% + min(230px,31vw));top:50%;transform:translateY(-50%);white-space:nowrap}
+#hor{left:50%;top:50%;width:min(320px,44vw);height:2px;background:linear-gradient(90deg,#fff 38%,#0000 38% 62%,#fff 62%);box-shadow:0 0 3px #000}#cel{left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:50%;filter:drop-shadow(0 0 2px #000)}
+#strz{left:calc(50% - 9px);bottom:calc(max(16px,env(safe-area-inset-bottom)) + 32px);width:18px;height:22px;background:#fff;clip-path:polygon(50% 0,100% 100%,50% 74%,0 100%)}
+.odrz #osd{color:#86ffa6}.odrz #hor{background:linear-gradient(90deg,#86ffa6 38%,#0000 38% 62%,#86ffa6 62%)}.odrz #cel{border-color:#86ffa6}.odrz #strz{background:#86ffa6}.g{margin-left:12px;font-weight:800}.fpv #zegary,.nogi #zegary{display:none!important}html.nogi:not(.dotyk) #gaz{display:none!important}@media(max-width:700px){.poj{grid-template-columns:repeat(2,minmax(0,1fr))}#osd #o1{top:190px}#osd #o2{bottom:190px}#osd #strz{bottom:224px}.fpv #osd{font-size:15px}.poj button{font-size:20px}}@media(max-height:460px){#osd #o1{top:64px}}
+.okno{position:fixed;inset:0;background:#0d202999;display:grid;place-items:center;padding:16px;z-index:5;overflow:auto;touch-action:pan-y}
+.okno section{background:var(--ink);width:min(560px,100%);padding:26px 28px 28px;border-radius:4px}.okno h2{margin-bottom:12px}
+.okno p{margin:0 0 18px}.rz{display:flex;flex-wrap:wrap;gap:8px}.rz button{padding:0 20px;background:#1d3945}.rz button:first-child{background:var(--red)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0 0 22px;font-size:15px}dt{font-weight:800}dd{margin:0}
+@media(prefers-reduced-motion:reduce){#msg,.tryby button{transition:none}}
+</style>
+<div class="hud" id="etykiety"></div>
+<div class="hud" id="gora"><div id="info"></div><div><button id="bkam">Kamera</button><button id="bdz">Dźwięk</button><button id="bpa">Pauza</button></div></div>
+<canvas class="hud" id="mapa"></canvas><canvas class="hud" id="zegary"></canvas>
+<div id="osd" aria-hidden="true"><span id="o1"></span><span id="o2"></span><span id="o3"></span><span id="o4"></span><i id="hor"></i><i id="cel"></i><i id="strz"></i></div>
+<div class="hud" id="gaz"><i></i><span>Gaz</span></div>
+<div id="joy"><i></i></div><button id="zrzut">Zrzut / dym</button>
+<div class="hud"><div id="stall" hidden>Przeciągnięcie! Nos w dół i gaz</div></div>
+<div id="msg" role="status"></div>
+<div class="okno" id="pauza" hidden><section><h2>Pauza</h2><dl id="klaw"></dl>
+<div class="rz"><button id="dalej">Leć dalej</button><button id="odnowa">Od nowa</button><button id="domenu">Menu</button></div></section></div>
+<div class="okno" id="koniec" hidden><section><h2 id="kh"></h2><p id="kp"></p><div class="rz"><button id="znowu">Jeszcze raz</button><button id="domenu2">Menu</button></div></section></div>
+<script type="module" src="gra.js"></script>
+</body></html>

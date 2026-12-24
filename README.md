@@ -1,0 +1,61 @@
+# Dwupłat nad Tarnobrzegiem
+
+Przeglądarkowy symulator lotu w 3D nad prawdziwym Tarnobrzegiem i Stalową Wolą. Miasta odtworzono ze zdjęć lotniczych, rzeźby terenu i mapy: ponad 22 tysiące budynków, Wisła, San, Jezioro Tarnobrzeskie i 30 km drogi 871 między miastami.
+
+**PM MIKER STUDIO**
+
+## Czym można polecieć
+
+- dwupłat
+- F-16 z dopalaczem
+- dron FPV z widokiem z gogli
+- kobieta na miotle z imieniem na proporcu
+
+W menu jest też pole na hasło, które odkrywa ukryte postacie.
+
+## Tryby
+
+- **Lot swobodny**: 22 miejsca do odkrycia
+- **Trasa do Stalowej Woli**: 30 km wzdłuż drogi 871, w obie strony
+- **Wyścig**: 20 bram nad Tarnobrzegiem
+- **Poczta lotnicza**: zrzuty paczek na spadochronie
+
+Do wyboru jest dzień, zachód słońca i noc. Rekordy zapisują się w przeglądarce.
+
+## Sterowanie
+
+| Klawisz | Działanie |
+| --- | --- |
+| Strzałki lub WASD | lot, skręt |
+| Shift / F | więcej / mniej gazu |
+| Q, E | ster kierunku |
+| Spacja | zrzut paczki, dym lub skok |
+| C | zmiana kamery |
+| P | pauza i pełna lista klawiszy |
+
+Na telefonie pojawia się drążek ekranowy.
+
+## Uruchomienie u siebie
+
+Gra wczytuje pliki z folderu `data`, więc nie zadziała po dwukrotnym kliknięciu `index.html`. Potrzebny jest prosty serwer:
+
+```
+python3 -m http.server 8000
+```
+
+Potem otwórz w przeglądarce `http://localhost:8000`. Do wczytania biblioteki three.js i czcionek potrzebny jest internet.
+
+## Pliki
+
+- `index.html`: menu i wygląd
+- `gra.js`: świat, fizyka i tryby gry
+- `pojazdy.js`: modele pojazdów i postaci
+- `data/`: zdjęcia, teren, budynki, drogi, drzewa
+
+## Źródła danych
+
+- Zdjęcia lotnicze i dane wysokościowe: Główny Urząd Geodezji i Kartografii, [geoportal.gov.pl](https://www.geoportal.gov.pl). Kolory zdjęć zostały zmienione.
+- Budynki, drogi, wody i lasy: © autorzy [OpenStreetMap](https://www.openstreetmap.org/copyright), licencja ODbL. Dane z folderu `data` pochodzące z OpenStreetMap są dostępne na tej samej licencji.
+- Grafika 3D: [three.js](https://threejs.org), licencja MIT.
+
+Pas startowy, wysokości części budynków i wygląd elewacji są umowne.
