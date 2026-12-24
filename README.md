@@ -1,4 +1,4 @@
-# Dwupłat nad Tarnobrzegiem
+# Symulator lotu TBG RST TSA
 
 Przeglądarkowy symulator lotu w 3D nad prawdziwym Tarnobrzegiem i Stalową Wolą. Miasta odtworzono ze zdjęć lotniczych, rzeźby terenu i mapy: ponad 22 tysiące budynków, Wisła, San, Jezioro Tarnobrzeskie i 30 km drogi 871 między miastami.
 
