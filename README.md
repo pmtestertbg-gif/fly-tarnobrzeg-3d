@@ -9,6 +9,7 @@ Przeglądarkowy symulator lotu w 3D nad prawdziwym Tarnobrzegiem, Stalową Wolą
 - dwupłat
 - F-16 z dopalaczem
 - śmigłowiec Black Hawk: zawis, lot w bok i lądowanie na dachach
+- motorówka: rejs Wisłą i po Jeziorze Tarnobrzeskim
 - dron FPV z widokiem z gogli
 - kobieta na miotle z imieniem na proporcu
 
@@ -16,9 +17,10 @@ W menu jest też pole na hasło, które odkrywa ukryte postacie.
 
 ## Tryby
 
-- **Lot swobodny**: 31 miejsc do odkrycia
+- **Lot swobodny**: 32 miejsca do odkrycia, w tym statek piracki na jeziorze
 - **Trasa do Stalowej Woli**: 30 km wzdłuż drogi 871, w obie strony
 - **Trasa do Sandomierza**: 16 km drogą 723 i mostem na Wiśle, w obie strony
+- **Wisłą do Sandomierza**: 14 km motorówką, z prądem albo pod prąd
 - **Wyścig**: 20 bram nad Tarnobrzegiem
 - **Poczta lotnicza**: zrzuty paczek na spadochronie
 - **Bitwa powietrzna**: walka dwupłatów w trzech misjach (patrol, pojedynek z asem, balony), trzy poziomy przeciwników i stopnie pilota
@@ -54,6 +56,7 @@ Potem otwórz w przeglądarce `http://localhost:8000`. Do wczytania biblioteki t
 - `index.html`: menu i wygląd
 - `gra.js`: świat, fizyka i tryby gry
 - `bitwa.js`: bitwy powietrzne
+- `statki.js`: motorówka i statek piracki
 - `pojazdy.js`: modele pojazdów i postaci
 - `data/`: zdjęcia, teren, budynki, drogi, drzewa
 
