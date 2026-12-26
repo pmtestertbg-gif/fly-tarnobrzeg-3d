@@ -8,6 +8,7 @@ Przeglądarkowy symulator lotu w 3D nad prawdziwym Tarnobrzegiem, Stalową Wolą
 
 - dwupłat
 - F-16 z dopalaczem
+- śmigłowiec Black Hawk: zawis, lot w bok i lądowanie na dachach
 - dron FPV z widokiem z gogli
 - kobieta na miotle z imieniem na proporcu
 
