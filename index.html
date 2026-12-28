@@ -11,18 +11,18 @@ html,body{margin:0;height:100%;overflow:hidden;background:#8cc3e8;color:#fff;fon
 button{font:600 16px/1.2 Saira,system-ui,sans-serif;color:inherit;border:0;cursor:pointer;min-height:44px;border-radius:3px}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 h1,h2{font:800 52px/.92 "Saira Extra Condensed","Arial Narrow",sans-serif;margin:0}
-#lad{position:fixed;inset:0;z-index:9;background:#2a78c4;display:grid;place-content:center;gap:14px;padding:24px;justify-items:start}
-#lad i{display:block;width:min(420px,80vw);height:8px;background:#1b5a98}#lad b{display:block;height:100%;width:0;background:#fff}
+#lad{position:fixed;inset:0;z-index:9;background:#020617;display:grid;place-content:center;gap:14px;padding:24px;justify-items:center;text-align:center}#lad img{display:block;width:min(640px,88vw,78vh);height:auto}#lad h1{font-size:clamp(30px,6vh,46px)}#lad h1 br{display:none}
+#lad i{display:block;width:min(420px,80vw);height:8px;background:#17304d}#lad b{display:block;height:100%;width:0;background:#fff}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head><body class="menu">
 <canvas id="c" aria-label="Widok 3D z lotu nad Tarnobrzegiem"></canvas>
-<div id="lad" role="status"><h1>Symulator lotu <br>TBG RST TSA</h1><i><b id="bar"></b></i><span id="ltxt">Wczytuję mapę miasta…</span></div>
+<div id="lad" role="status"><img class="ll" src="data/logo.webp" width="960" height="640" alt="PM MIKER STUDIO – Pomysły zmieniam w kod"><h1>Symulator lotu <br>TBG RST TSA</h1><i><b id="bar"></b></i><span id="ltxt">Wczytuję mapę miasta…</span></div>
 
 <style>
 #menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;overflow:auto;touch-action:pan-y;padding:max(26px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
 #menu h1{font-size:clamp(48px,min(8.4vw,14vh),112px);line-height:.88;white-space:nowrap;text-shadow:0 3px 24px #0d202966}
-#menu header p{margin:12px 0 26px;max-width:34em;font-weight:600;text-shadow:0 1px 10px #0d2029cc}
+#menu header{position:relative}#menu .lm{position:absolute;right:0;top:0;width:clamp(150px,15vw,300px);height:auto;border-radius:6px;box-shadow:0 4px 22px #0d202980;pointer-events:none}.okno .lo{display:block;width:min(200px,46vw);height:auto;border-radius:4px;margin:0 0 16px}@media(max-width:700px){#menu .lm{top:auto;bottom:12px;width:150px}}@media(max-height:460px){.okno .lo{display:none}#menu .lm{width:150px}}#menu header p{margin:12px 0 26px;max-width:34em;font-weight:600;text-shadow:0 1px 10px #0d2029cc}
 .dol{margin:0 calc(-1*max(16px,env(safe-area-inset-right))) 0 calc(-1*max(16px,env(safe-area-inset-left)));background:var(--ink)}
 .tryby{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .tryby button{text-align:left;padding:18px 20px 20px;border-radius:0;background:var(--red);display:flex;flex-direction:column;gap:4px;transition:background .15s}
@@ -41,7 +41,7 @@ fieldset button{background:#1d3945;padding:0 13px;font-size:15px}fieldset button
 @media(max-width:700px){#menu header{min-height:44vh}.tryby{grid-template-columns:1fr}.tryby button{padding:12px 16px}.tryby strong{font-size:28px}.tryby span{font-size:14px}.opc,.stopka{padding-inline:16px}}
 </style>
 <main id="menu" hidden>
-<header><h1>Symulator lotu <br>TBG RST TSA</h1><p>Prawdziwy Tarnobrzeg, Stalowa Wola i Sandomierz w 3D: zdjęcia lotnicze, rzeźba terenu i ponad 40 tysięcy budynków stojących tam, gdzie w rzeczywistości.</p></header>
+<header><h1>Symulator lotu <br>TBG RST TSA</h1><p>Prawdziwy Tarnobrzeg, Stalowa Wola i Sandomierz w 3D: zdjęcia lotnicze, rzeźba terenu i ponad 40 tysięcy budynków stojących tam, gdzie w rzeczywistości.</p><img class="lm" src="data/logo.webp" width="960" height="640" alt="PM MIKER STUDIO – Pomysły zmieniam w kod"></header>
 <div class="dol">
 <div class="poj" data-o="pojazd" role="group" aria-label="Czym lecisz"><button value="samolot">Dwupłat</button><button value="airbus">Airbus A380</button><button value="f16">F-16</button><button value="heli">Black Hawk</button><button value="dron">Dron FPV</button><button value="miotla">Kobieta na miotle</button><button value="motorowka">Motorówka</button><button value="pieszy" hidden>Rycerz</button><button value="koza" hidden>Na kozie</button></div>
 <div class="opc post"><fieldset data-o="postac"><legend>Postać</legend><button value="rycerz">Rycerz</button><button value="gladiator">Gladiator</button></fieldset></div>
@@ -123,8 +123,8 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0 0
 <fieldset data-o="poziom"><legend>Przeciwnicy</legend><button value="rekrut">Rekruci</button><button value="pilot">Piloci</button><button value="as">Asy</button></fieldset>
 <div class="misje"><button data-misja="patrol"><strong></strong><span></span><em></em></button><button data-misja="pojedynek"><strong></strong><span></span><em></em></button><button data-misja="balony"><strong></strong><span></span><em></em></button></div>
 <div class="rz"><button id="odwroc" style="background:#1d3945">Wróć</button></div></section></div>
-<div class="okno" id="pauza" hidden><section><h2>Pauza</h2><dl id="klaw"></dl>
+<div class="okno" id="pauza" hidden><section><img class="lo" src="data/logo.webp" width="960" height="640" alt="PM MIKER STUDIO – Pomysły zmieniam w kod"><h2>Pauza</h2><dl id="klaw"></dl>
 <div class="rz"><button id="dalej">Leć dalej</button><button id="odnowa">Od nowa</button><button id="domenu">Menu</button></div></section></div>
-<div class="okno" id="koniec" hidden><section><h2 id="kh"></h2><p id="kp"></p><div class="rz"><button id="znowu">Jeszcze raz</button><button id="domenu2">Menu</button></div></section></div>
+<div class="okno" id="koniec" hidden><section><img class="lo" src="data/logo.webp" width="960" height="640" alt="PM MIKER STUDIO – Pomysły zmieniam w kod"><h2 id="kh"></h2><p id="kp"></p><div class="rz"><button id="znowu">Jeszcze raz</button><button id="domenu2">Menu</button></div></section></div>
 <script type="module" src="gra.js"></script>
 </body></html>
