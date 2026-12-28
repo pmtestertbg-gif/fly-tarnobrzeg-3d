@@ -16,6 +16,7 @@ Przeglądarkowy symulator lotu w 3D nad prawdziwym Tarnobrzegiem, Stalową Wolą
 - dron FPV z widokiem z gogli
 - kobieta na miotle z imieniem na proporcu
 - imię pilota wpisywane w menu: widać je na burcie maszyny, w komunikatach i w wynikach
+- osobne dźwięki każdej maszyny (silnik, wiatr, podwozie, lądowanie, kraksa), liczone na żywo w przeglądarce, bez pobierania nagrań
 
 W menu jest też pole na hasło, które odkrywa ukryte postacie.
 
