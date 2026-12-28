@@ -13,6 +13,7 @@ Przeglądarkowy symulator lotu w 3D nad prawdziwym Tarnobrzegiem, Stalową Wolą
 - motorówka: rejs Wisłą i po Jeziorze Tarnobrzeskim
 - dron FPV z widokiem z gogli
 - kobieta na miotle z imieniem na proporcu
+- imię pilota wpisywane w menu: widać je na burcie maszyny, w komunikatach i w wynikach
 
 W menu jest też pole na hasło, które odkrywa ukryte postacie.
 
