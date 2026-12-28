@@ -7,6 +7,7 @@ Przeglądarkowy symulator lotu w 3D nad prawdziwym Tarnobrzegiem, Stalową Wolą
 ## Czym można polecieć
 
 - dwupłat
+- Airbus A380: start na komendę „Rotate”, klapy, chowane podwozie, widok z kokpitu i z okna pasażera, własne lotnisko z pasem 2600 m
 - F-16 z dopalaczem
 - śmigłowiec Black Hawk: zawis, lot w bok i lądowanie na dachach
 - motorówka: rejs Wisłą i po Jeziorze Tarnobrzeskim
@@ -66,4 +67,4 @@ Potem otwórz w przeglądarce `http://localhost:8000`. Do wczytania biblioteki t
 - Budynki, drogi, wody i lasy: © autorzy [OpenStreetMap](https://www.openstreetmap.org/copyright), licencja ODbL. Dane z folderu `data` pochodzące z OpenStreetMap są dostępne na tej samej licencji.
 - Grafika 3D: [three.js](https://threejs.org), licencja MIT.
 
-Pas startowy, wysokości części budynków i wygląd elewacji są umowne.
+Oba lotniska (pas trawiasty i duży pas dla A380), malowanie samolotów, wysokości części budynków i wygląd elewacji są umowne.
