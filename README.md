@@ -69,12 +69,14 @@ Potem otwórz w przeglądarce `http://localhost:8000`. Do wczytania biblioteki t
 - `statki.js`: motorówka i statek piracki
 - `pojazdy.js`: modele pojazdów i postaci
 - `dzwieki.js`: dźwięki maszyn
+- `auta.js`: modele samochodów (siatki w `data/warszawa.bin` i `data/maluch.bin`)
 - `data/`: zdjęcia, teren, budynki, drogi, drzewa
 
 ## Źródła danych
 
 - Zdjęcia lotnicze i dane wysokościowe: Główny Urząd Geodezji i Kartografii, [geoportal.gov.pl](https://www.geoportal.gov.pl). Kolory zdjęć zostały zmienione.
 - Budynki, drogi, wody i lasy: © autorzy [OpenStreetMap](https://www.openstreetmap.org/copyright), licencja ODbL. Dane z folderu `data` pochodzące z OpenStreetMap są dostępne na tej samej licencji.
+- Modele Warszawy i Malucha 126p: zbudowane od zera na potrzeby gry, bez cudzych modeli 3D i tekstur. Nazwy aut należą do ich właścicieli; projekt nie jest z nimi związany.
 - Grafika 3D: [three.js](https://threejs.org), licencja MIT.
 
 Oba lotniska (pas trawiasty i duży pas dla A380), malowanie samolotów, wysokości części budynków i wygląd elewacji są umowne.
