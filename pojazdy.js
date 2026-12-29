@@ -297,9 +297,9 @@ export function a380(){
  return g}
 
 // ---------- samochody: biała Warszawa i żółty Maluch ----------
-// samochody: siatki z data/*.bin, wczytywane w tle przy starcie gry
+// samochody: siatki z data/*.json, wczytywane w tle przy starcie gry
 const AUTA_D={warszawa:{okr:1,env:.42,kol:'#d6d2c4',tab:'TBG 1951',felga:'#d8d0b8',szprychy:1,kier:'#cfc5ab',wn:'#8a7c68',fotel:'#9a8a72',deska:'#bdb9ac',podsuf:'#cfc7b4'},maluch:{kol:'#f2b705',tab:'TBG 126P'}};
-let modele=null;const wczyt=Promise.all(Object.keys(AUTA_D).map(k=>wczytajAuto(`data/${k}.bin`,AUTA_D[k]).then(a=>[k,a])));wczyt.catch(()=>{});
+let modele=null;const wczyt=Promise.all(Object.keys(AUTA_D).map(k=>wczytajAuto(`data/${k}.json`,AUTA_D[k]).then(a=>[k,a])));wczyt.catch(()=>{});
 export async function autaGotowe(){modele=Object.fromEntries(await wczyt)}
 export function auto(){const g=new THREE.Group(),m={};
  for(const k in modele){const a=modele[k];a.G.userData={kab:on=>a.szyby.forEach(o=>o.visible=!on),cel:a.bud.children.filter(o=>o.material===a.M.lak)};m[k]=a.G}

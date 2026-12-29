@@ -69,7 +69,7 @@ Potem otwórz w przeglądarce `http://localhost:8000`. Do wczytania biblioteki t
 - `statki.js`: motorówka i statek piracki
 - `pojazdy.js`: modele pojazdów i postaci
 - `dzwieki.js`: dźwięki maszyn
-- `auta.js`: modele samochodów (siatki w `data/warszawa.bin` i `data/maluch.bin`)
+- `auta.js`: modele samochodów (siatki w `data/warszawa.json` i `data/maluch.json`)
 - `data/`: zdjęcia, teren, budynki, drogi, drzewa
 
 ## Źródła danych

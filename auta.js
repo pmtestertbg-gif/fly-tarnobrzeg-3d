@@ -1,4 +1,4 @@
-// Modele samochodów: własne siatki zapisane w data/*.bin (bez cudzych modeli i tekstur)
+// Modele samochodów: własne siatki zapisane w data/warszawa.json i data/maluch.json (bez cudzych modeli i tekstur)
 import * as THREE from 'three';
 const canv=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
 const S=(c,r,m=0,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,...o});
@@ -12,7 +12,7 @@ function materialy(D){
  podsuf:S(D.podsuf||'#8d8b84',.9),wnetrze:S(D.wn||'#26282b',.85),deska:S(D.deska||'#1d1f21',.6),fotel:S(D.fotel||'#2f2b28',.92)}}
 const tablica=t=>canv(512,122,q=>{q.fillStyle='#0c0d0e';q.fillRect(0,0,512,122);q.strokeStyle='#e9ebec';q.lineWidth=5;q.strokeRect(6,6,500,110);q.fillStyle='#f2f4f4';q.font='700 92px "DIN Condensed","Arial Narrow",Arial,sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText(t,256,67)});
 export async function wczytajAuto(url,D){
- const B=await(await fetch(url)).arrayBuffer(),n=new DataView(B).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(B,4,n))),z=4+n,M=materialy(D),G=new THREE.Group(),bud=new THREE.Group(),kolo=[],szyby=[];G.add(bud);
+ const B=Uint8Array.from(atob((await(await fetch(url)).json()).b),c=>c.charCodeAt(0)).buffer,n=new DataView(B).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(B,4,n))),z=4+n,M=materialy(D),G=new THREE.Group(),bud=new THREE.Group(),kolo=[],szyby=[];G.add(bud);
  for(const c of H.cz){const g=new THREE.BufferGeometry(),p=new Uint16Array(B,z+c.o[0],c.n*4),P=new Float32Array(c.n*3);for(let i=0;i<c.n;i++)for(let k=0;k<3;k++)P[i*3+k]=c.lo[k]+p[i*4+k]*c.sk;
   g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(new Int8Array(B,z+c.o[1],c.n*4),4),3,0,true));const I=new(c.big?Uint32Array:Uint16Array)(B,z+c.o[2],c.t);g.setIndex(new THREE.BufferAttribute(I,1));
   if(c.m==='lampa'){const U=new Float32Array(c.n*2);for(let i=0;i<c.n;i++){const[x,y,w,h]=H.lampy[0];U[i*2]=(P[i*3]-x)/w+.5;U[i*2+1]=(P[i*3+1]-y)/h+.5}g.setAttribute('uv',new THREE.BufferAttribute(U,2))}
