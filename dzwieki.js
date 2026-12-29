@@ -12,6 +12,9 @@ export function dzwieki(AC,out,szum){
   gwiazda:()=>tlok(9,78,8,[[150,.017,1],[310,.012,.95],[640,.007,.7],[1350,.0035,.4]],1.7,.007,.4),
   smiglo:()=>tlok(2,40,20,[[110,.011,.8],[230,.008,.6]],1.5,.009,.15),
   zaburtowy:()=>tlok(4,110,14,[[170,.011,.9],[380,.008,1],[820,.005,.7],[1700,.0025,.35]],.5,.004,.22),
+  wolga:()=>tlok(4,96,12,[[120,.02,1],[245,.013,.85],[520,.0085,.6],[1150,.0045,.45]],.7,.006,.22),
+  maluch:()=>tlok(2,96,22,[[165,.013,1],[390,.008,.9],[880,.0045,.65],[1900,.002,.4]],1,.005,.3),
+  diesel:()=>tlok(4,96,12,[[130,.014,.9],[330,.007,.8],[1250,.003,.9],[2600,.0016,.7]],.9,.0025,.35),
   lopaty:()=>buf(8/17.2,(d,n)=>{const A=[1,.88,.96,.84];for(let k=0;k<8;k++){const s=Math.round(k/8*n),a=A[k%4];let q=0,ph=0;for(let i=0;i<sr*.11;i++){const t=i/sr;ph+=TAU*(48+75*Math.exp(-t/.018))/sr;q+=(R()*2-1-q)*.22;d[(s+i)%n]+=a*(Math.sin(ph)*Math.exp(-t/.028)*.8+Math.sin(ph*3.1)*Math.exp(-t/.018)*.45+q*Math.exp(-t/.016)*2.4)*Math.min(1,i/90)}}}),
   ogonowy:()=>tony(1,[[86,1],[172,.6],[258,.45],[344,.25],[516,.15]]),
   turbina:()=>tony(2,[[1480,.5,.15,3],[1487,.4,.2,2],[2960,.25,.2,3],[3710,.18,.3,5],[740,.2,.2,1]]),
@@ -38,10 +41,10 @@ export function dzwieki(AC,out,szum){
  const chichot=()=>{const t0=AC.currentTime+.05;for(let i=0;i<7;i++){const t=t0+i*.125+(i>3?.02*(i-3):0),o=AC.createOscillator(),g=AC.createGain(),h=560-i*34+(i%2?26:0);o.type='sawtooth';o.frequency.setValueAtTime(h*1.18,t);o.frequency.exponentialRampToValueAtTime(h*.86,t+.1);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.34*(1-i*.07),t+.018);g.gain.exponentialRampToValueAtTime(.001,t+.105);for(const [f,q,a]of[[780,5,1],[1750,7,.8],[2900,8,.45]]){const w=AC.createBiquadFilter(),ga=AC.createGain();w.type='bandpass';w.frequency.value=f;w.Q.value=q;ga.gain.value=a;o.connect(w).connect(ga).connect(g)}g.connect(ef);o.start(t);o.stop(t+.12);sz(.05,3200,.05,{typ:'bandpass',q:1.5,op:t-AC.currentTime-.012})}};
  const dzwonki=(gora=true)=>{const L=[1047,1319,1568,2093,2637];(gora?L:L.slice().reverse()).forEach((f,i)=>{to(.13,f,.7,{op:i*.07});to(.05,f*2.76,.35,{op:i*.07})})};
  const E={
-  start:{samolot(){stuk(.3,110);sz(.2,900,.25,{op:.15,f2:300})},airbus(){to(.1,700,.5);to(.1,560,.7,{op:.45})},dron(){[784,988,1319].forEach((f,i)=>to(.13,f,.13,{typ:'square',op:.08+i*.14,lp:3500}));to(.11,1568,.3,{typ:'square',op:.62,lp:3500})},miotla(){chichot();dzwonki()},motorowka(){sz(.25,700,.5,{typ:'bandpass',q:2,f2:1100});stuk(.3,95,.5)},heli(){to(.05,420,1.6,{typ:'triangle',f2:1500,at:.3})},f16(){to(.05,300,1.8,{typ:'triangle',f2:1200,at:.4})}},
+  start:{samolot(){stuk(.3,110);sz(.2,900,.25,{op:.15,f2:300})},airbus(){to(.1,700,.5);to(.1,560,.7,{op:.45})},dron(){[784,988,1319].forEach((f,i)=>to(.13,f,.13,{typ:'square',op:.08+i*.14,lp:3500}));to(.11,1568,.3,{typ:'square',op:.62,lp:3500})},miotla(){chichot();dzwonki()},auto(){for(let i=0;i<4;i++)sz(.2,620+i*30,.16,{typ:'bandpass',q:3,op:.05+i*.19});stuk(.25,100,.85)},motorowka(){sz(.25,700,.5,{typ:'bandpass',q:2,f2:1100});stuk(.3,95,.5)},heli(){to(.05,420,1.6,{typ:'triangle',f2:1500,at:.3})},f16(){to(.05,300,1.8,{typ:'triangle',f2:1200,at:.4})}},
   siadl:{samolot(v){pisk(.13+v*.05);stuk(.2+v*.09,85,.05)},airbus(v){pisk(.24+v*.05);pisk(.2,.1);pisk(.14,.75);stuk(.4+v*.08,48,.03)},f16(v){pisk(.26+v*.03);pisk(.16,.35)},heli(v){stuk(.25+v*.1,70);sz(.12,500,.3)},dron(v){sz(.12+v*.05,2300,.06,{typ:'bandpass',q:2});stuk(.12+v*.04,190)},miotla(){sz(.2,600,.2);stuk(.15,120)},pieszy(v){stuk(.12+v*.02,85);metal(.05+v*.006)},koza(v){stuk(.12+v*.02,120);stuk(.1,140,.05)}}
  };
- let P=null,W=null,s={},wspolne=null,krok=0,noga=0;
+ let Q_=null,P=null,W=null,s={},wspolne=null,krok=0,noga=0;
  const Z={
   samolot(){const e=war(B('gwiazda'),'lowpass',900),p=war(B('smiglo'),'lowpass',500),w=war(szum,'bandpass',800,.5),l=war(szum,'bandpass',1650,11),c=war(B('braz'),'lowpass',150);let o=0,ru=0;
    return{L:[e,p,w,l,c],u(q,t,dt){ru+=dt;const zap=q.start?0:1;let cel=.38+q.thr*.6+q.spd*.0035,g=.2+q.thr*.17;if(!zap&&ru<2.1){if(ru<1.1){cel=.13;g=R()<.4?.22:.04}else{cel=.4;g=.34*(R()<.12?.3:1)}}o+=(cel-o)*Math.min(1,dt*(ru<2.1?6:3.2));const trz=q.thr<.08&&!q.ground&&R()<.05;do_(e.r,o*(1+Math.sin(t*7.3)*.006),t,.05);do_(e.f,1500+o*2000,t);do_(e.g,trz?.05:g*1.5,t,trz?.008:.03);do_(p.r,o*1.05,t,.05);do_(p.f,700+o*500,t);do_(p.g,.16+o*.16,t);const v=q.spd/50;do_(w.f,420+q.spd*13,t);do_(w.g,Math.min(.34,v*v*.24),t,.15);do_(l.f,1050+q.spd*17,t);do_(l.g,Math.min(.5,Math.max(0,v-.62)**2*1.6),t,.2);do_(c.g,q.prze?.5+R()*.6:0,t,.04)}}},
@@ -53,8 +56,10 @@ export function dzwieki(AC,out,szum){
    return{L:[l,o,tu,h,w],u(q,t){const r=q.rev,kl=cl(-(q.vy||0)*.09,0,.5)*(q.spd>8?1:.4)+Math.min(.5,Math.abs(q.phi||0)*.8);do_(l.r,Math.max(.15,r),t,.08);do_(l.f,900+r*600+q.thr*500+kl*2600,t);do_(l.g,(.42+q.thr*.4+kl*.35)*Math.min(1,r*1.2),t);do_(o.r,Math.max(.15,r)*(1+(q.y||0)*.012),t,.08);do_(o.g,.05*r+Math.abs(q.y||0)*.03,t);do_(tu.r,.35+r*.65+q.thr*.04,t,.15);do_(tu.g,.028+r*.03,t);do_(h.g,.12+r*.25+q.thr*.3,t);do_(w.g,Math.min(.3,(q.spd/80)**2*.26),t,.15)}}},
   dron(){const M=[0,1,2,3].map(()=>war(B('silnik'),'lowpass',5000)),h=war(szum,'bandpass',2100,.8),w=war(szum,'bandpass',900,.5);
    return{L:[...M,h,w],u(q,t){const r=q.rev,cisza=q.ground&&q.thr<.02;M.forEach((m,i)=>{const lp=i%2?1:-1,pt=i<2?1:-1,mix=r*(1+lp*(q.r||0)*.16+pt*(q.p||0)*.13+(i===0||i===3?1:-1)*(q.y||0)*.09)+(R()-.5)*.02;do_(m.r,Math.max(.28,.32+mix*1.55)*(1+i*.004),t,.025);do_(m.f,1500+r*6200,t);do_(m.g,(cisza?.035:.05+r*.085),t,.03)});do_(h.g,r*r*.17,t);do_(h.f,1300+r*2600,t);do_(w.g,Math.min(.38,(q.spd/38)**2*.32),t,.1)}}},
-  miotla(){const w=war(szum,'bandpass',500,1.6),w2=war(szum,'bandpass',1300,3.5),c=war(B('czary'),'highpass',300),pe=war(szum,'bandpass',260,1);
-   return{L:[w,w2,c,pe],u(q,t){const v=cl(q.spd/32,0,1.5),fa=.5+.5*Math.sin(t*1.9)*Math.sin(t*.7+1);do_(w.f,280+v*620+fa*260+Math.abs(q.r||0)*320,t,.12);do_(w.g,.24+v*.8*(.7+fa*.5),t,.12);do_(w2.f,900+v*1100+fa*500,t,.12);do_(w2.g,v*v*.34,t,.12);do_(c.r,1+(q.p||0)*.025+v*.03,t,.3);do_(c.g,.09+(q.dym?.09:0),t,.2);do_(pe.g,v>.15?(Math.sin(t*(24+v*22))>.3?.42*v:.06):0,t,.012)}}},
+  auto(q){const mal=q?.auto==='maluch',e=war(B(mal?'maluch':'wolga'),'lowpass',1800),h=war(B('braz'),'lowpass',330),w=war(szum,'bandpass',850,.45),p=war(szum,'bandpass',1250,6);let o=0,ru=0,bg=0;
+   return{L:[e,h,w,p],u(q,t,dt){ru+=dt;let cel=.24+Math.max(q.bg*.86,q.gz*(q.spd<2?.45:.1)),g=.24+q.gz*.2;if(ru<.9){cel=.12;g=R()<.35?.16:.03}o+=(cel-o)*Math.min(1,dt*(cel<o?9:5));do_(e.r,o*(1+Math.sin(t*(mal?31:19))*.012),t,.04);do_(e.f,900+o*2600+q.gz*700,t);do_(e.g,g*1.35,t,ru<.9?.02:.05);do_(h.g,Math.min(.6,q.spd*.016)*(q.dr?.7:1.5)*(q.ground?1:.1),t,.08);do_(h.f,q.dr?300:190,t);do_(w.g,Math.min(.3,(q.spd/38)**2*.26),t,.12);do_(p.g,q.zar?.4:0,t,.05)}}},
+  miotla(){const ds=war(B('diesel'),'lowpass',2600),tb=war(B('turbina'),'lowpass',5200),ry=war(B('braz'),'lowpass',520);let dn=0;const w=war(szum,'bandpass',500,1.6),w2=war(szum,'bandpass',1300,3.5),c=war(B('czary'),'highpass',300),pe=war(szum,'bandpass',260,1);
+   return{L:[w,w2,c,pe,ds,tb,ry],u(q,t,dt){const T=q.tdi?1:0;dn+=(q.thr-dn)*Math.min(1,dt*1.6);do_(ds.r,.3+dn*.75,t,.06);do_(ds.g,T*(.3+dn*.16),t);do_(tb.r,.35+dn*.95,t,.1);do_(tb.g,T*dn*.11,t);do_(ry.f,200+dn*620,t);do_(ry.g,T*dn*1.05,t);const v=cl(q.spd/32,0,1.5),fa=.5+.5*Math.sin(t*1.9)*Math.sin(t*.7+1);do_(w.f,280+v*620+fa*260+Math.abs(q.r||0)*320,t,.12);do_(w.g,.24+v*.8*(.7+fa*.5),t,.12);do_(w2.f,900+v*1100+fa*500,t,.12);do_(w2.g,v*v*.34,t,.12);do_(c.r,1+(q.p||0)*.025+v*.03,t,.3);do_(c.g,.09+(q.dym?.09:0),t,.2);do_(pe.g,v>.15?(Math.sin(t*(24+v*22))>.3?.42*v:.06):0,t,.012)}}},
   motorowka(){const e=war(B('zaburtowy'),'lowpass',1500),b=war(B('bulgot'),'lowpass',1300),w=war(szum,'bandpass',900,.45),f=war(B('braz'),'lowpass',260);let o=0,ru=0,fa=0;
    return{L:[e,b,w,f],u(q,t,dt){ru+=dt;const v=q.spd;let cel=.25+q.thr*1.12;if(ru<.55)cel=.1;const nad=v>18&&Math.sin(t*(3+v*.16))>.96;o+=((nad?cel*1.12:cel)-o)*Math.min(1,dt*(ru<.9?9:2.6));do_(e.r,o,t,.05);do_(e.f,650+o*2300,t);do_(e.g,ru<.5?.05:.2+q.thr*.22,t);do_(b.g,.3*Math.max(.12,1-v/16),t,.1);do_(b.r,.8+q.thr*.5,t);do_(w.g,Math.min(.36,v*.012),t,.12);do_(w.f,520+v*30,t);do_(f.g,.08+Math.min(.5,v*.018),t,.1);if(v>9&&(fa-=dt*(.5+v*.055))<0){fa=.6+R()*.9;const u=cl((v-7)/26,.15,1);stuk(.26*u,62+R()*30);sz(.17*u,1500,.28,{f2:500,at:.02})}}}},
   pieszy(){const w=war(szum,'bandpass',420,.5);return{L:[w],u(q,t,dt){do_(w.g,.025+Math.max(0,q.spd-4)*.006,t,.3);if(q.ground&&q.spd>.5){krok+=q.spd*dt;const d=.62+q.spd*.09;if(krok>d){krok-=d;noga^=1;const m=cl(q.spd/7,.35,1);stuk(.26*m,noga?74:82);sz(.26*m,1400,.09,{typ:'bandpass',q:.8,f2:700});metal(.05*m,.02);if(R()<.5)metal(.02*m,.11)}}else krok=.4}}},
@@ -64,10 +69,10 @@ export function dzwieki(AC,out,szum){
   // q: stan maszyny w tej klatce
   krok(poj,q,dt){const t=AC.currentTime;
    if(!wspolne)wspolne={kola:war(B('braz'),'lowpass',240),dym:war(szum,'highpass',3000)};
-   if(q.gra&&poj!==P){W?.L.forEach(l=>l.koniec(t));W=Z[poj]();P=poj;s={}}
+   if(q.gra&&(poj!==P||poj==='auto'&&q.auto!==Q_)){W?.L.forEach(l=>l.koniec(t));W=Z[poj](q);P=poj;Q_=q.auto;s={}}
    if(!W)return;
    const wn=q.cam===1||q.cam===2&&poj==='airbus',nowy=q.gra&&!s.gra||q.t<(s.t??0)-.5;
-   if(q.gra&&nowy){W.L.forEach(l=>l.koniec(t));W=Z[poj]();const k=s;s={ground:q.ground,gear:q.gear,dym:q.dym};s.start=q.ground||poj==='miotla'||poj==='motorowka';if(!q.cisza&&(s.start||poj==='dron'))E.start[poj]?.()}
+   if(q.gra&&nowy){W.L.forEach(l=>l.koniec(t));W=Z[poj](q);s={ground:q.ground,gear:q.gear,dym:q.dym};s.start=q.ground||poj==='miotla'||poj==='motorowka'||poj==='auto';if(!q.cisza&&(s.start||poj==='dron'))E.start[poj]?.()}
    do_(kab.frequency,!wn?20000:poj==='airbus'?620:poj==='f16'?1900:poj==='heli'?1700:20000,t,.05);
    do_(glos.gain,q.on?(q.cam===3?.62:wn?(poj==='airbus'?1.25:.9):1):0,t,q.on?.12:.05);
    if(q.on){W.u({...q,start:s.start,nowy,lot:!q.ground},t,dt);
@@ -81,15 +86,17 @@ export function dzwieki(AC,out,szum){
     s.bum=false}
    else{do_(wspolne.kola.g,0,t,.05);do_(wspolne.dym.g,0,t,.05)}
    Object.assign(s,{gra:q.gra,ground:q.ground,gear:q.gear,dym:q.dym,vy:q.vy,ab:q.ab,t:q.t})},
-  kraksa(poj,woda){s.bum=true;if(woda){plusk(poj==='airbus'?1.3:poj==='dron'?.35:.8);if(poj==='dron'||poj==='miotla'||poj==='pieszy'||poj==='koza')return}
+  kraksa(poj,woda){s.bum=true;if(woda){plusk(poj==='airbus'?1.3:poj==='dron'?.35:.8);if(poj==='dron'||poj==='miotla'||poj==='pieszy'||poj==='koza'||poj==='auto')return}
    if(poj==='dron'){sz(.6,2800,.09,{typ:'bandpass',q:1});for(let i=0;i<6;i++)to(.1,900+R()*1600,.05,{typ:'square',f2:500,op:.03+R()*.35,lp:3000});stuk(.4,120);return}
    if(poj==='miotla'){sz(.6,1800,.5,{f2:200});stuk(.5,90);for(let i=0;i<5;i++)to(.12,500+R()*400,.06,{typ:'triangle',f2:250,op:R()*.2});dzwonki(false);return}
+   if(poj==='auto'){sz(1,900,.5,{f2:120});stuk(.7,65);for(let i=0;i<7;i++)metal(.1,i*.07+R()*.05);return}
    if(poj==='koza'){stuk(.4,90);return}
    if(poj==='pieszy'){stuk(.5,70);for(let i=0;i<6;i++)metal(.09,i*.06+R()*.05);return}
    const d=poj==='airbus'?1.5:1;sz(1.5*d,900,1.5*d,{f2:70});sz(1.2,160,2.4*d,{f2:45,b:B('braz')});to(.9,95,.9,{f2:28});for(let i=0;i<9*d;i++)sz(.35,700+R()*2500,.12+R()*.2,{typ:'bandpass',q:3,op:.08+R()*.9});metal(.12,.25);metal(.09,.6)},
   grom(){for(const o of[0,.13]){sz(1.5,420,1,{f2:60,op:o});to(.9,75,.5,{f2:26,op:o})}},
   brawa(){const a=AC.createBufferSource(),g=AC.createGain();a.buffer=B('brawa');g.gain.value=.4;a.connect(g).connect(ef);a.start(AC.currentTime+.5)},
-  klakson(){for(const o of[0,.42])for(const f of[349,440,698])to(f>600?.06:.17,f,.34,{typ:'sawtooth',op:o,at:.02,lp:1700})},
+  stluczka(v){stuk(.5*v+.1,80);sz(.7*v,1100,.18,{typ:'bandpass',q:1.2,f2:500});for(let i=0;i<3;i++)metal(.07*v,i*.05)},
+  klakson(mal){if(mal){for(const o of[0,.24])to(.2,520,.16,{typ:'square',op:o,at:.01,lp:2400});return}for(const o of[0,.42])for(const f of[349,440,698])to(f>600?.06:.17,f,.34,{typ:'sawtooth',op:o,at:.02,lp:1700})},
   zrzut(){stuk(.25,130);to(.09,1500,1.1,{f2:480,op:.12,at:.1});sz(.22,500,.4,{typ:'bandpass',f2:1300,op:.75,at:.08})},
   plusk};
 }
