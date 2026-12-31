@@ -1,8 +1,10 @@
 ![PM MIKER STUDIO](data/logo.webp)
 
-# Symulator lotu TBG RST TSA
+# Symulator 3D TBG RST TSA
 
-Przeglądarkowy symulator lotu w 3D nad prawdziwym Tarnobrzegiem, Stalową Wolą, Sandomierzem i Baranowem Sandomierskim. Miasta odtworzono ze zdjęć lotniczych, rzeźby terenu i mapy: ponad 60 tysięcy budynków, Wisła, San, Jezioro Tarnobrzeskie, sady w Strochcicach i drogi między miastami.
+*nie tylko samolotem możesz polatać*
+
+Przeglądarkowy symulator 3D prawdziwego Tarnobrzega, Stalowej Woli, Sandomierza i Baranowa Sandomierskiego. Miasta odtworzono ze zdjęć lotniczych, rzeźby terenu i mapy: ponad 60 tysięcy budynków, Wisła, San, Jezioro Tarnobrzeskie, sady w Strochcicach i drogi między miastami.
 
 **PM MIKER STUDIO**
 
