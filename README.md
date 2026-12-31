@@ -29,12 +29,13 @@ W menu jest też pole na hasło, które odkrywa ukryte postacie.
 - **Trasa do Baranowa Sandomierskiego**: 14 km Wisłostradą, do zamku
 - **Trasa do Dąbrowicy**: 19 km
 - **Trasa wokół Jeziora Tarnobrzeskiego**: 16 km
+- **Sylwester**: odliczanie do północy (31 grudnia od 23:50 według prawdziwego zegara) i pokaz fajerwerków; spacja odpala własne rakiety
 - **Wisłą do Sandomierza**: 14 km motorówką, z prądem albo pod prąd
 - **Wyścig**: 20 bram nad Tarnobrzegiem
 - **Poczta lotnicza**: zrzuty paczek na spadochronie
 - **Bitwa powietrzna**: walka dwupłatów w trzech misjach (patrol, pojedynek z asem, balony), trzy poziomy przeciwników i stopnie pilota
 
-Do wyboru jest dzień, zachód słońca i noc. Rekordy zapisują się w przeglądarce.
+Do wyboru jest dzień, zachód słońca i noc, lato albo zima oraz pogoda: ładna, mgła, deszcz i burza (zimą śnieg i śnieżyca). Wiatr znosi samoloty, a na mokrej i zaśnieżonej drodze samochód dłużej hamuje. Rekordy zapisują się w przeglądarce.
 
 ## Sterowanie
 
@@ -69,6 +70,7 @@ Potem otwórz w przeglądarce `http://localhost:8000`. Do wczytania biblioteki t
 - `statki.js`: motorówka i statek piracki
 - `pojazdy.js`: modele pojazdów i postaci
 - `dzwieki.js`: dźwięki maszyn
+- `pogoda.js`: zima, pogoda i fajerwerki
 - `auta.js`: modele samochodów (siatki w `data/warszawa.json` i `data/maluch.json`)
 - `data/`: zdjęcia, teren, budynki, drogi, drzewa
 
